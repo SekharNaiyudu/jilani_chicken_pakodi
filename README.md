@@ -78,16 +78,4 @@ The cooking video fills the viewport edge to edge with `object-fit: cover`. Head
 ## V12 — Responsive cooking video
 Five newly supplied portrait clips are combined into `assets/video/pakodi-making-mobile.mp4` (540 × 960, H.264, 24 fps, 41.833 seconds, silent, fast-start). On portrait viewports up to 760 CSS px, the cooking section uses this video and its matching poster; all other viewports use the unchanged landscape film. Only one selected film is requested on initial load. Changing the viewport across the breakpoint switches sources. The mobile video uses contain on a full-screen black canvas to avoid cropping; black margins may remain on taller or shorter phones. Chapter times are independent: 0, 10, 17.9167, 25.8333, 33.8333 seconds. Scroll scrubbing, captions, language switching, and V9 SEO setup are preserved.
 
-## V13 smooth scroll update
-- Desktop and portrait videos use 4-frame closed GOPs (24 fps, one keyframe every 0.167 seconds), with streaming-friendly MP4 headers.
-- Scroll easing, bounded seeks, one in-flight seek and frame-synchronized labels reduce abrupt jumping. The scroll distance is longer; Skip to menu remains available.
-- Production canonical URL, robots.txt and sitemap.xml are configured for https://jilanichickenpakodi.vercel.app/.
-- When updating an existing deployed repository, copy the new files over the existing project without deleting `.git`, Google verification files or other deployment settings. Original scene edit points are unchanged. Actual playback depends on network, browser and device speed.
-
-## V14 – Canvas scroll animation
-The cooking experience now draws independent image frames from responsive WebP atlases instead of seeking through MP4 on every scroll event. Small 6 fps preview atlases provide a progressive fallback; nearby 18 fps higher-resolution frames are loaded on demand. Only the selected portrait or landscape sequence is loaded. Native MP4 playback remains available for reduced motion or initial frame-loading failure. The two fallback films are not requested during normal canvas playback. Source scene transitions are unchanged. Actual smoothness depends on device, connection and scroll speed.
-
-For redeployment, copy all new files including `assets/frames/`, preserve `.git` and any Google verification files, then commit and push. Production SEO remains set to https://jilanichickenpakodi.vercel.app/.
-
-## V15 – Native HD canvas
-Rebuilt from the original videos, 1280×720 desktop and 720×1280 mobile at 18 fps, four JPEG frames per atlas. Removed low-resolution preview rendering; holds the last HD frame while the next loads. Device-specific bounded cache and on-demand loading remain. HD atlases increase data use; slow connections may still pause while loading. Delete old assets/frames before replacing an older deployed version. Production canonical and sitemap unchanged.
+V16: Replace scroll-seeking and canvas with native muted looping HD MP4 playback while the full-screen section is visible. Free page scrolling, manual play/pause and chapter buttons. No HD frame atlas required. Only the current device video loads. Delete old assets/frames from previous versions. Production SEO configured. Preserve your Google verification files and .git directory when updating.

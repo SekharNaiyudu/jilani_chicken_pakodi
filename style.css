@@ -130,23 +130,7 @@
 .cooking.portrait-film .cooking-screen video{object-fit:contain;object-position:center;background:#000}
 .cooking.portrait-film .cooking-frame-shade{background:linear-gradient(180deg,#000d 0%,#0003 19%,transparent 32%,transparent 57%,#0006 73%,#000d 92%,#000 100%)}
 
-/* V13: more physical scroll travel gives the decoder time to show intermediate frames. */
-.cooking.scrub-ready{height:760svh}
-@media(max-width:760px) and (orientation:portrait){.cooking.scrub-ready{height:820svh}}
-@media(prefers-reduced-motion:reduce){.cooking.scrub-ready{height:auto}}
-
-/* V14: responsive pre-decoded frame atlas canvas; no video seeking during scroll. */
-.cooking.frame-mode .cooking-screen #cooking-video{display:none!important}
-.cooking #cooking-canvas{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;background:#000 center/cover no-repeat;pointer-events:none}
-.cooking #cooking-canvas[hidden]{display:none!important}
-.cooking.portrait-film #cooking-canvas{object-fit:contain;background-size:contain}
-.cooking.frame-mode #cooking-canvas:not(.has-frame){visibility:hidden}
-.cooking.frame-mode .cooking-screen{background:#000 center/cover no-repeat}
-.cooking.frame-mode .cooking-screen:has(#cooking-canvas:not(.has-frame)){background-image:url('assets/video/pakodi-poster.jpg')}
-.cooking.portrait-film.frame-mode .cooking-screen:has(#cooking-canvas:not(.has-frame)){background-image:url('assets/video/pakodi-poster-mobile.jpg');background-size:contain}
-.cooking.scrub-ready{height:640svh}
-@media(max-width:760px) and (orientation:portrait){.cooking.scrub-ready{height:680svh}}
-@media(prefers-reduced-motion:reduce){.cooking.scrub-ready{height:auto}}
-
-/* V15: native HD frame sequence; never substitute pixelated previews. */
-.cooking-buffering{position:absolute;z-index:3;top:45%;left:50%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:#000a;color:#fff;font-size:11px;letter-spacing:.04em;pointer-events:none;white-space:nowrap}.cooking-buffering[hidden]{display:none!important}
+/* V16: native continuous playback; no scroll interception, frame atlases or seeking loop. */
+.cooking.native-ready{height:auto;min-height:100svh}.cooking.native-ready .cooking-sticky{position:relative;height:100svh;min-height:100svh}.cooking.native-ready .cooking-caption,.cooking.native-ready .cooking-frame-shade,.cooking.native-ready .cooking-progress,.cooking.native-ready #cooking-hint{display:block}.cooking.native-ready .cooking-footer{bottom:max(18px,env(safe-area-inset-bottom));pointer-events:auto}.cooking.native-ready .cooking-meta{align-items:center;gap:8px}.cooking #cooking-play{border:1px solid #fff5;background:#0008;color:#fff;border-radius:999px;padding:6px 12px;font-size:11px;white-space:nowrap;min-height:32px}.cooking #cooking-play:hover{border-color:var(--cook-accent)}.cooking:not(.native-ready) #cooking-play{display:none}.cooking.native-ready .cooking-screen video{pointer-events:none}.cooking.native-ready .cooking-screen video[controls]{pointer-events:auto}.cooking.native-ready .cooking-caption{bottom:clamp(130px,19vh,190px)}
+@media(max-width:760px){.cooking.native-ready .cooking-caption{bottom:150px}.cooking.native-ready .cooking-meta{font-size:9px}.cooking #cooking-play{font-size:10px;padding:5px 8px}.cooking.native-ready #cooking-disclaimer{margin-left:auto}}
+@media(max-height:540px) and (orientation:landscape){.cooking.native-ready .cooking-caption{bottom:105px}}
