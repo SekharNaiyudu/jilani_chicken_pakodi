@@ -129,3 +129,8 @@
 /* V12: actual vertical mobile film, not a crop of the desktop video. */
 .cooking.portrait-film .cooking-screen video{object-fit:contain;object-position:center;background:#000}
 .cooking.portrait-film .cooking-frame-shade{background:linear-gradient(180deg,#000d 0%,#0003 19%,transparent 32%,transparent 57%,#0006 73%,#000d 92%,#000 100%)}
+
+/* V13: more physical scroll travel gives the decoder time to show intermediate frames. */
+.cooking.scrub-ready{height:760svh}
+@media(max-width:760px) and (orientation:portrait){.cooking.scrub-ready{height:820svh}}
+@media(prefers-reduced-motion:reduce){.cooking.scrub-ready{height:auto}}
