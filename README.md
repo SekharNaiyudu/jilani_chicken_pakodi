@@ -83,3 +83,8 @@ Five newly supplied portrait clips are combined into `assets/video/pakodi-making
 - Scroll easing, bounded seeks, one in-flight seek and frame-synchronized labels reduce abrupt jumping. The scroll distance is longer; Skip to menu remains available.
 - Production canonical URL, robots.txt and sitemap.xml are configured for https://jilanichickenpakodi.vercel.app/.
 - When updating an existing deployed repository, copy the new files over the existing project without deleting `.git`, Google verification files or other deployment settings. Original scene edit points are unchanged. Actual playback depends on network, browser and device speed.
+
+## V14 – Canvas scroll animation
+The cooking experience now draws independent image frames from responsive WebP atlases instead of seeking through MP4 on every scroll event. Small 6 fps preview atlases provide a progressive fallback; nearby 18 fps higher-resolution frames are loaded on demand. Only the selected portrait or landscape sequence is loaded. Native MP4 playback remains available for reduced motion or initial frame-loading failure. The two fallback films are not requested during normal canvas playback. Source scene transitions are unchanged. Actual smoothness depends on device, connection and scroll speed.
+
+For redeployment, copy all new files including `assets/frames/`, preserve `.git` and any Google verification files, then commit and push. Production SEO remains set to https://jilanichickenpakodi.vercel.app/.
