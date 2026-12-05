@@ -88,3 +88,6 @@ Five newly supplied portrait clips are combined into `assets/video/pakodi-making
 The cooking experience now draws independent image frames from responsive WebP atlases instead of seeking through MP4 on every scroll event. Small 6 fps preview atlases provide a progressive fallback; nearby 18 fps higher-resolution frames are loaded on demand. Only the selected portrait or landscape sequence is loaded. Native MP4 playback remains available for reduced motion or initial frame-loading failure. The two fallback films are not requested during normal canvas playback. Source scene transitions are unchanged. Actual smoothness depends on device, connection and scroll speed.
 
 For redeployment, copy all new files including `assets/frames/`, preserve `.git` and any Google verification files, then commit and push. Production SEO remains set to https://jilanichickenpakodi.vercel.app/.
+
+## V15 – Native HD canvas
+Rebuilt from the original videos, 1280×720 desktop and 720×1280 mobile at 18 fps, four JPEG frames per atlas. Removed low-resolution preview rendering; holds the last HD frame while the next loads. Device-specific bounded cache and on-demand loading remain. HD atlases increase data use; slow connections may still pause while loading. Delete old assets/frames before replacing an older deployed version. Production canonical and sitemap unchanged.

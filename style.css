@@ -147,3 +147,6 @@
 .cooking.scrub-ready{height:640svh}
 @media(max-width:760px) and (orientation:portrait){.cooking.scrub-ready{height:680svh}}
 @media(prefers-reduced-motion:reduce){.cooking.scrub-ready{height:auto}}
+
+/* V15: native HD frame sequence; never substitute pixelated previews. */
+.cooking-buffering{position:absolute;z-index:3;top:45%;left:50%;transform:translate(-50%,-50%);padding:8px 14px;border-radius:999px;background:#000a;color:#fff;font-size:11px;letter-spacing:.04em;pointer-events:none;white-space:nowrap}.cooking-buffering[hidden]{display:none!important}
