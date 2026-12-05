@@ -83,3 +83,6 @@ V16: Replace scroll-seeking and canvas with native muted looping HD MP4 playback
 
 ## V17 — 25-second corrected cinematic films
 Both desktop and mobile are rebuilt directly from the five original source clips (not the V16 composite). Each chapter is exactly 5 seconds; total duration is 25 seconds at 24 fps. Native playback, responsive source selection, and production SEO remain unchanged. MP4 assets are fast-start H.264 with original 720p dimensions and capped bitrates. No image sequence or continuous scroll seeking. Replace existing files while preserving .git and any Google verification files.
+
+
+V18 update: Shortened desktop and mobile cooking videos to 15 seconds total, using 3-second best moments from each of the 5 scenes.
